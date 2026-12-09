@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davide Di Matteo — ML &amp; AI Engineer | Inference &amp; Edge AI</title>
+  <meta
+    name="description"
+    content="Portfolio of Davide Di Matteo — Machine Learning & AI Engineer focused on VLM/LLM inference, Edge AI (NVIDIA Jetson), multi-agent RAG, and production data/MLOps pipelines."
+  />
+  <meta property="og:title" content="Davide Di Matteo — ML & AI Engineer | Inference & Edge AI" />
+  <meta
+    property="og:description"
+    content="VLM/LLM inference engineering, quantized multimodal benchmarking on Jetson Orin NX, multi-agent RAG, MLOps, and production Python data pipelines."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://davidedm26.github.io" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const prefersLight =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: light)").matches;
+      const theme = saved || (prefersLight ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-prompt">&gt;_</span>
+        <span>davidedm26</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="btn btn-sm btn-primary"
+          href="./assets/Davide_Di_Matteo_CV.pdf"
+          download="Davide_Di_Matteo_CV.pdf"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>CV</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle dark/light mode"
+        >
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Open to ML / AI Engineer roles · Naples, Italy (Remote / Relocation)</span>
+        </div>
+
+        <h1 class="hero-title">Davide Di Matteo</h1>
+        <p class="hero-role">
+          Machine Learning &amp; AI Engineer
+          <span class="divider">·</span>
+          Inference, Edge AI &amp; Multimodal Systems
+        </p>
+
+        <p class="hero-summary">
+          M.Sc. Computer Engineering candidate at <strong>University of Naples Federico II</strong>
+          focused on quantized Vision-Language Model inference on resource-constrained hardware
+          (<strong>NVIDIA Jetson Orin NX</strong>), multi-agent RAG architectures, and reproducible
+          MLOps &amp; data pipelines. Previously <strong>Junior Data Engineer at Midas Analytics</strong>
+          (Hong Kong, remote).
+        </p>
+
+        <div class="hero-cta">
+          <a
+            class="btn btn-primary"
+            href="./assets/Davide_Di_Matteo_CV.pdf"
+            download="Davide_Di_Matteo_CV.pdf"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download CV (PDF)</span>
+          </a>
+
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/davidedm26"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a
+            class="btn btn-secondary"
+            href="https://www.linkedin.com/in/davide-di-matteo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.5 8.5h4V23h-4V8.5Zm7 0h3.83v1.98h.05c.53-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.14V23h-4v-7.45c0-1.78-.03-4.06-2.48-4.06-2.48 0-2.86 1.93-2.86 3.93V23h-4V8.5Z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <button
+            type="button"
+            class="btn btn-ghost copy-email-btn"
+            data-email="davidedimatteo2206@gmail.com"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span class="copy-label">Copy Email</span>
+          </button>
+        </div>
+
+        <div class="metrics-strip" aria-label="Key technical highlights">
+          <div class="metric-item">
+            <span class="metric-value">16 VLMs</span>
+            <span class="metric-label">Benchmarked across Q8/Q4/Q3/Q2 on llama.cpp</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">Jetson Orin NX</span>
+            <span class="metric-label">8 GB edge deployment &amp; prefill/decode profiling</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">15+ Pipelines</span>
+            <span class="metric-label">Production ETL &amp; scrapers built @ Midas Analytics</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">110/110 L</span>
+            <span class="metric-label">Expected M.Sc. Computer Engineering @ Federico II</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">01 / Portfolio</p>
+            <h2 class="section-title">Selected Projects</h2>
+          </div>
+          <p class="section-subtitle">
+            Public open-source repositories and private engineering/research case studies.
+            Click <em>Technical Brief</em> on any card for architecture and evaluation details.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            All <span class="filter-count">7</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="inference" role="tab" aria-selected="false">
+            Inference &amp; LLMs
+          </button>
+          <button type="button" class="filter-btn" data-filter="mlops" role="tab" aria-selected="false">
+            Data &amp; MLOps
+          </button>
+          <button type="button" class="filter-btn" data-filter="research" role="tab" aria-selected="false">
+            Research &amp; Academic
+          </button>
+          <button type="button" class="filter-btn" data-filter="engineering" role="tab" aria-selected="false">
+            Side Engineering
+          </button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- 1. Master's Thesis -->
+          <article class="card card-featured" data-categories="inference research" data-project-id="thesis-vlm">
+            <div class="card-top">
+              <span class="badge badge-accent">Private · M.Sc. Thesis</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3 class="card-title">Edge VLM Inference Engineering</h3>
+            <p class="card-desc">
+              Configurable benchmarking and profiling framework for quantized 2B–9B Vision-Language
+              Models on <strong>CaReBench</strong> video captioning via <code>llama.cpp</code>,
+              evaluating quality–latency–memory trade-offs from an NVIDIA GB10 workstation to
+              <strong>NVIDIA Jetson Orin NX (8 GB)</strong>.
+            </p>
+            <ul class="card-highlights">
+              <li>Screened 16 VLM candidates → paired Q8 vs. Q4 study across 2,200 captions (shortlisted top 6 for Q4/Q3/Q2).</li>
+              <li>Automated CapST (local Nemotron 3 Nano judge), BERTScore, reference perplexity, ONNX retrieval &amp; <code>tegrastats</code> RAM/OOM diagnostics.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">llama.cpp</span>
+              <span class="tag">GGUF Quantization</span>
+              <span class="tag">Jetson Orin NX</span>
+              <span class="tag">MLflow</span>
+              <span class="tag">ONNX</span>
+              <span class="tag">Python</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-link open-modal-btn" data-project-id="thesis-vlm">
+                Read Technical Brief →
+              </button>
+              <span class="meta-note">Code private (ongoing thesis)</span>
+            </div>
+          </article>
+
+          <!-- 2. MedFactCheck -->
+          <article class="card" data-categories="inference research" data-project-id="med-fact-check">
+            <div class="card-top">
+              <span class="badge badge-public">Public Repo</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3 class="card-title">MedFactCheck — Multi-Agent Biomedical Fact-Checking</h3>
+            <p class="card-desc">
+              End-to-end stateful <strong>LangGraph</strong> Map-Reduce pipeline verifying medical claims
+              against extended peer-reviewed corpora (Europe PMC full-text, UniProt, PubMed Meta-Analyses)
+              with traceable evidence and confidence scores.
+            </p>
+            <ul class="card-highlights">
+              <li>Async hybrid retrieval (BM25 + INT8-quantized MedCPT) and DeBERTa-v3-large NLI reasoning; supports Ollama &amp; NVIDIA NIM.</li>
+              <li>Benchmarked on BioASQ, SciFact, and HealthFC with binary-with-abstention evaluation; FastAPI SSE + Streamlit + MongoDB in Docker.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">LangGraph</span>
+              <span class="tag">Hybrid RAG</span>
+              <span class="tag">PyTorch INT8</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Docker</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-link open-modal-btn" data-project-id="med-fact-check">
+                Read Technical Brief →
+              </button>
+              <a
+                class="btn-link btn-link-muted"
+                href="https://github.com/davidedm26/med-fact-check"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. LegalAIze -->
+          <article class="card" data-categories="mlops inference research" data-project-id="legalaize">
+            <div class="card-top">
+              <span class="badge badge-public">Public Repo</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3 class="card-title">LegalAIze — EU AI Act &amp; ISO 42001 Compliance Auditor</h3>
+            <p class="card-desc">
+              Automated MLOps pipeline acting as a digital auditor to evaluate AI technical documentation
+              against <strong>EU AI Act</strong> and <strong>ISO/IEC 42001</strong> controls via
+              reproducible Pre-computed RAG.
+            </p>
+            <ul class="card-highlights">
+              <li>Versioned artifacts and datasets with DVC + DagsHub, experiment metrics tracked in MLflow, vector indexing in Qdrant.</li>
+              <li>Containerized FastAPI backend + Streamlit upload/audit dashboard with GitHub Actions CI/CD workflows.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">Pre-computed RAG</span>
+              <span class="tag">Qdrant</span>
+              <span class="tag">MLflow</span>
+              <span class="tag">DVC</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Docker</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-link open-modal-btn" data-project-id="legalaize">
+                Read Technical Brief →
+              </button>
+              <a
+                class="btn-link btn-link-muted"
+                href="https://github.com/davidedm26/LegalAIze"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Midas Analytics Scrapers -->
+          <article class="card" data-categories="mlops" data-project-id="midas-pipelines">
+            <div class="card-top">
+              <span class="badge badge-work">Production · Work</span>
+              <span class="card-year">2025</span>
+            </div>
+            <h3 class="card-title">Production ETL &amp; Financial Scraping Pipelines</h3>
+            <p class="card-desc">
+              Suite of <strong>15+ containerized Python scrapers and ETL pipelines</strong> developed
+              during my role as Junior Data Engineer at <strong>Midas Analytics</strong> (Hong Kong, remote)
+              for continuous collection of Asian &amp; global corporate/financial filings and news.
+            </p>
+            <ul class="card-highlights">
+              <li>Targeted regulatory &amp; market portals (CNINFO, EDINET, SGX, DART, Baidu, Bloomberg, 36Kr, TechCrunch) into MongoDB &amp; Amazon S3.</li>
+              <li>Built cross-architecture <code>linux/arm64</code> Docker images via Buildx and operated workflows on Linux &amp; AWS EC2.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">Python ETL</span>
+              <span class="tag">AWS EC2 &amp; S3</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Docker ARM64</span>
+              <span class="tag">Linux</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-link open-modal-btn" data-project-id="midas-pipelines">
+                Read Technical Brief →
+              </button>
+              <span class="meta-note">Proprietary (Midas Analytics)</span>
+            </div>
+          </article>
+
+          <!-- 5. XAI & Adversarial Edge IIoT -->
+          <article class="card" data-categories="research" data-project-id="xai-iiot">
+            <div class="card-top">
+              <span class="badge badge-private">Private · Research</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3 class="card-title">XAI &amp; Adversarial Analysis for Edge IIoT</h3>
+            <p class="card-desc">
+              Co-authored research investigating robustness, catastrophic forgetting, and shortcut
+              learning in CNN (<code>Lopez17CNN</code>) and <code>BiflowTransformer</code> intrusion
+              detection models under Continual Learning (FACIL / BiC).
+            </p>
+            <ul class="card-highlights">
+              <li>Applied Gradient SHAP / DeepExplainer and targeted adversarial perturbations to audit packet-level feature attributions.</li>
+              <li>Used UMAP across heterogeneous IIoT datasets (<code>edge-iiot</code>, <code>ton-iot</code>, <code>cic-iomt</code>) to expose cross-dataset domain shift.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">PyTorch</span>
+              <span class="tag">Continual Learning</span>
+              <span class="tag">Gradient SHAP</span>
+              <span class="tag">UMAP</span>
+              <span class="tag">Cybersecurity ML</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-link open-modal-btn" data-project-id="xai-iiot">
+                Read Technical Brief →
+              </button>
+              <span class="meta-note">Research repo (private GitLab)</span>
+            </div>
+          </article>
+
+          <!-- 6. SDN Network Slicing -->
+          <article class="card" data-categories="research" data-project-id="ncis-sdn">
+            <div class="card-top">
+              <span class="badge badge-public">Public Repo</span>
+              <span class="card-year">2025</span>
+            </div>
+            <h3 class="card-title">SDN Network Slicing &amp; Telemetry Analysis</h3>
+            <p class="card-desc">
+              Software-Defined Networking project implementing topology slicing (MAC-based logical
+              isolation) and service slicing (capacity-aware path forwarding) using Mininet, Ryu, and
+              OpenFlow 1.3.
+            </p>
+            <ul class="card-highlights">
+              <li>Measured throughput isolation and traffic classification behavior under iPerf2 workloads with automated Python/Matplotlib reports.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">Mininet</span>
+              <span class="tag">Ryu</span>
+              <span class="tag">OpenFlow 1.3</span>
+              <span class="tag">iPerf2</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-link open-modal-btn" data-project-id="ncis-sdn">
+                Read Technical Brief →
+              </button>
+              <a
+                class="btn-link btn-link-muted"
+                href="https://github.com/davidedm26/ncis-project-work"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 7. Totò Serie A PWA -->
+          <article class="card" data-categories="engineering" data-project-id="toto-pwa">
+            <div class="card-top">
+              <span class="badge badge-private">Private · Live App</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3 class="card-title">Totò Serie A — Real-Time Prediction PWA</h3>
+            <p class="card-desc">
+              Production mobile-first PWA serving <strong>18 active users across 13+ matchdays</strong>,
+              evolved from an earlier Python/Telegram CLI prototype into a zero-cost serverless React +
+              Firebase application with strict server-side integrity rules.
+            </p>
+            <ul class="card-highlights">
+              <li>Server-enforced <code>-30 min</code> submission locks and append-only <code>audit_logs</code> in Firestore Security Rules.</li>
+              <li>3-tier zero-data-loss backup: real-time Google Apps Script Sheets mirror, nightly GitHub Actions snapshots, and 1-click JSON/CSV restore.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">React 19</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">PWA</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-link open-modal-btn" data-project-id="toto-pwa">
+                Read Technical Brief →
+              </button>
+              <span class="meta-note">Private (contains user data)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">02 / Background</p>
+            <h2 class="section-title">Experience &amp; Education</h2>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 class="column-heading">Professional Experience</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-meta">
+                  <span class="timeline-date">2025 · 6 months</span>
+                  <span class="timeline-loc">Hong Kong (Remote)</span>
+                </div>
+                <h4 class="timeline-title">Junior Data Engineer</h4>
+                <p class="timeline-org">Midas Analytics</p>
+                <ul class="timeline-list">
+                  <li>Built 15+ Python ETL pipelines and web scrapers for large-scale financial and corporate data collection, integrating <strong>MongoDB</strong> and <strong>Amazon S3</strong>.</li>
+                  <li>Packaged ARM64 Docker workflows and operated production workloads on <strong>Linux</strong> and <strong>AWS EC2</strong> within an international remote engineering team.</li>
+                </ul>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-meta">
+                  <span class="timeline-date">2021 – 2025</span>
+                  <span class="timeline-loc">Naples, Italy</span>
+                </div>
+                <h4 class="timeline-title">Administrative Assistant</h4>
+                <p class="timeline-org">Chalet Ciro S.r.l.</p>
+                <ul class="timeline-list">
+                  <li>Supported accounting, office operations, and local hardware/network maintenance alongside B.Sc. and M.Sc. studies.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="column-heading">Education</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-meta">
+                  <span class="timeline-date">2024 – Feb 2027 (expected)</span>
+                  <span class="timeline-loc">Expected: 110/110 cum laude</span>
+                </div>
+                <h4 class="timeline-title">M.Sc. in Computer Engineering</h4>
+                <p class="timeline-org">University of Naples Federico II</p>
+                <ul class="timeline-list">
+                  <li>Specialized in Machine Learning, Edge AI Inference, Big Data Engineering, AI Governance/MLOps, and Networked Systems.</li>
+                  <li>Thesis: <em>Edge VLM Inference Engineering</em> — quantized multimodal video captioning benchmarks on GB10 and NVIDIA Jetson Orin NX.</li>
+                </ul>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-meta">
+                  <span class="timeline-date">2020 – 2024</span>
+                  <span class="timeline-loc">Final grade: 102/110</span>
+                </div>
+                <h4 class="timeline-title">B.Sc. in Computer Engineering</h4>
+                <p class="timeline-org">University of Naples Federico II</p>
+                <ul class="timeline-list">
+                  <li>Core foundations in algorithms, computer architecture, operating systems, signal processing, databases, and software engineering.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH & ACADEMIC WORK -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">03 / Academia</p>
+            <h2 class="section-title">Research &amp; Academic Highlights</h2>
+          </div>
+          <p class="section-subtitle">
+            Additional university engineering work and applied machine learning studies.
+          </p>
+        </div>
+
+        <div class="research-list">
+          <div class="research-row">
+            <div class="research-main">
+              <h4>Age Prediction with Deep Learning</h4>
+              <p>
+                Fine-tuned <strong>ResNet50</strong> in Keras for facial age estimation, designing
+                dataset preprocessing and balancing strategies to mitigate demographic imbalance.
+              </p>
+            </div>
+            <div class="research-meta">
+              <span class="tag">Keras</span>
+              <span class="tag">ResNet50</span>
+              <span class="tag">Computer Vision</span>
+            </div>
+          </div>
+
+          <div class="research-row">
+            <div class="research-main">
+              <h4>Information Systems &amp; Business Intelligence</h4>
+              <p>
+                M.Sc. project work covering a machine learning pipeline for time-series forecasting,
+                interactive Streamlit analytics dashboard, and BPM workflow modeling.
+              </p>
+            </div>
+            <div class="research-meta">
+              <span class="tag">Time Series ML</span>
+              <span class="tag">Streamlit</span>
+              <a
+                class="btn-link btn-link-muted"
+                href="https://github.com/davidedm26/isbi-homeworks"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Repo ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="research-row">
+            <div class="research-main">
+              <h4>Digital Signal Processing (ESM)</h4>
+              <p>
+                Algorithmic and numerical exercises for the Digital Signal Processing course at
+                Federico II (supervised by Prof. Luisa Verdoliva).
+              </p>
+            </div>
+            <div class="research-meta">
+              <span class="tag">DSP</span>
+              <span class="tag">Python</span>
+              <a
+                class="btn-link btn-link-muted"
+                href="https://github.com/davidedm26/ESM_course"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Repo ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">04 / Capabilities</p>
+            <h2 class="section-title">Technical Stack</h2>
+          </div>
+          <p class="section-subtitle">
+            Tools and systems used across research benchmarks, MLOps prototypes, and production pipelines.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>LLM / VLM &amp; Inference</h3>
+            <div class="tag-list">
+              <span class="tag">llama.cpp</span>
+              <span class="tag">GGUF</span>
+              <span class="tag">Quantization (Q8/Q4/Q3/Q2)</span>
+              <span class="tag">Multimodal Inference</span>
+              <span class="tag">Prefill / Decode Profiling</span>
+              <span class="tag">LangGraph</span>
+              <span class="tag">Hybrid RAG</span>
+              <span class="tag">ONNX Runtime</span>
+              <span class="tag">MLflow</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>ML &amp; Deep Learning</h3>
+            <div class="tag-list">
+              <span class="tag">PyTorch</span>
+              <span class="tag">Keras</span>
+              <span class="tag">Hugging Face</span>
+              <span class="tag">Computer Vision</span>
+              <span class="tag">NLP / NLI</span>
+              <span class="tag">Explainable AI (SHAP, UMAP)</span>
+              <span class="tag">Continual Learning</span>
+              <span class="tag">scikit-learn</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Systems, Data &amp; Cloud</h3>
+            <div class="tag-list">
+              <span class="tag">Linux</span>
+              <span class="tag">Docker &amp; Buildx (ARM64)</span>
+              <span class="tag">AWS (EC2, S3)</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Qdrant</span>
+              <span class="tag">ChromaDB</span>
+              <span class="tag">Apache Spark</span>
+              <span class="tag">Neo4j</span>
+              <span class="tag">DVC</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Languages &amp; Workflows</h3>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">C / C++</span>
+              <span class="tag">Assembly</span>
+              <span class="tag">SQL</span>
+              <span class="tag">TypeScript / JS</span>
+              <span class="tag">React / Vite</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Git</span>
+              <span class="tag">Agentic Coding (Codex, Claude Code, Antigravity)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <p class="section-kicker">05 / Contact</p>
+            <h2 class="section-title">Let’s build reliable AI systems</h2>
+            <p class="contact-desc">
+              I’m looking for opportunities in <strong>Machine Learning Engineering</strong>,
+              <strong>AI / LLM Systems</strong>, and <strong>Edge / Inference Optimization</strong>
+              (full-time or thesis-to-hire). Italian (Native) · English (C1).
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:davidedimatteo2206@gmail.com">
+              davidedimatteo2206@gmail.com
+            </a>
+            <button
+              type="button"
+              class="btn btn-secondary copy-email-btn"
+              data-email="davidedimatteo2206@gmail.com"
+            >
+              <span class="copy-label">Copy Email</span>
+            </button>
+            <a
+              class="btn btn-secondary"
+              href="./assets/Davide_Di_Matteo_CV.pdf"
+              download="Davide_Di_Matteo_CV.pdf"
+            >
+              Download CV (PDF)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Davide Di Matteo</span>
+      <div class="footer-links">
+        <a href="https://github.com/davidedm26" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/davide-di-matteo" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="./assets/Davide_Di_Matteo_CV.pdf" download="Davide_Di_Matteo_CV.pdf">CV (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      tabindex="-1"
+    >
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="modal-badge"></span>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+/* ==========================================================================
+   Portfolio interactivity: theme toggle, filters, case-study modals, email copy
+   ========================================================================== */
+
+const CASE_STUDIES = {
+  "thesis-vlm": {
+    badge: "Private · M.Sc. Thesis (Ongoing)",
+    badgeClass: "badge-accent",
+    title: "Edge VLM Inference Engineering — CaReBench Video Captioning",
+    repoUrl: null,
+    note: "Private thesis repository · Reproducible YAML campaigns & LaTeX report",
+    sections: [
+      {
+        heading: "Problem & Objective",
+        text: "Deploying Vision-Language Models (VLMs) on 8 GB edge hardware requires balancing caption quality against strict memory ceilings, multimodal prefill overhead, and autoregressive decoding latency. This thesis builds an end-to-end experimental framework to benchmark quantized 2B–9B VLMs locally via llama.cpp before and during deployment on NVIDIA Jetson Orin NX (8 GB).",
+      },
+      {
+        heading: "Architecture & Methodology",
+        bullets: [
+          "YAML-driven campaign orchestrator with asset hash verification, category-stratified sampling (100 CaReBench videos, 32 frames @ 512px, seed 42), reusable JPEG frame caching, and resumable checkpoints.",
+          "Automated lifecycle control of local llama-server instances with pinned GGUF weights and vision projectors, collecting per-video latency, throughput, truncation counts, native phase timings, and tegrastats memory/OOM diagnostics.",
+          "Multi-axis evaluation: CapST action/object F1 via a local NVIDIA Nemotron 3 Nano 30B-A3B NVFP4 judge, BERTScore F1 (zero tokenizer truncations across 2,200 runs), grammar-constrained reference-caption perplexity, and ONNX retrieval benchmarks (E5-small-v2, Jina CLIP v1).",
+        ],
+      },
+      {
+        heading: "Selected Experimental Snapshot (Q8_0 vs. Q4_K_M on GB10)",
+        table: {
+          headers: ["Model", "BERTScore F1 (Q8 / Q4)", "CapST Action F1 (%)", "Latency s/video (Q8 / Q4)"],
+          rows: [
+            ["Qwen3-VL-8B", "0.6508 / 0.6503", "35.34 / 36.28", "17.97 / 12.68"],
+            ["Qwen3-VL-4B", "0.6476 / 0.6385", "32.96 / 33.39", "10.67 / 8.53"],
+            ["Qwen3.5-4B", "0.6192 / 0.6169", "34.54 / 34.91", "9.06 / 8.01"],
+            ["GLM-4.6V-Flash", "0.6224 / 0.6265", "32.03 / 32.73", "17.04 / 11.22"],
+          ],
+        },
+      },
+    ],
+    tags: ["llama.cpp", "GGUF", "Q8/Q4/Q3/Q2", "NVIDIA Jetson Orin NX", "MLflow", "ONNX", "SQLite"],
+  },
+
+  "med-fact-check": {
+    badge: "Public Repo",
+    badgeClass: "badge-public",
+    title: "MedFactCheck — Multi-Agent Biomedical Claim Verification",
+    repoUrl: "https://github.com/davidedm26/med-fact-check",
+    note: "Big Data Engineering @ Federico II · Open-source MIT license",
+    sections: [
+      {
+        heading: "Problem & Objective",
+        text: "Single-prompt LLM fact-checking struggles on complex biomedical claims due to hallucination and limited PubMed abstract coverage. MedFactCheck decomposes free-text medical claims and verifies them against full-text scientific literature with traceable citations.",
+      },
+      {
+        heading: "Architecture",
+        bullets: [
+          "Stateful LangGraph Super-Graph implementing a Map-Reduce (Fan-out / Fan-in) pattern across specialized agents: Claim Decomposition, Evidence Retrieval, NLI Reasoning, and Verdict Aggregation.",
+          "Extended corpus beyond PubMed abstracts: Europe PMC full-text articles, UniProt structured biological knowledge, and PubMed Meta-Analyses.",
+          "Asynchronous hybrid retrieval combining BM25 and INT8-quantized MedCPT embeddings (PyTorch), paired with DeBERTa-v3-large NLI classification.",
+          "Supports both local inference (Ollama) and remote APIs (NVIDIA NIM), served through FastAPI (SSE streaming), Streamlit dashboard, MongoDB, and Docker Compose.",
+        ],
+      },
+      {
+        heading: "Evaluation",
+        text: "Benchmarked on SciFact, BioASQ, and HealthFC with Accuracy, Macro-Precision, Macro-Recall, Macro-F1, and a binary-with-abstention protocol tracking NEI abstention rates. Includes auto-resumable full-benchmark scripts and automated test suites.",
+      },
+    ],
+    tags: ["LangGraph", "Hybrid RAG", "MedCPT INT8", "DeBERTa-v3", "FastAPI", "Streamlit", "MongoDB", "Docker"],
+  },
+
+  "legalaize": {
+    badge: "Public Repo",
+    badgeClass: "badge-public",
+    title: "LegalAIze — EU AI Act & ISO/IEC 42001 Compliance Auditor",
+    repoUrl: "https://github.com/davidedm26/LegalAIze",
+    note: "AI Software Engineering @ Federico II · Open-source MIT license",
+    sections: [
+      {
+        heading: "Problem & Objective",
+        text: "Auditing AI system technical documentation against the EU AI Act and ISO/IEC 42001 is manual and inconsistent. LegalAIze automates compliance checks through a reproducible MLOps pipeline mapping regulatory clauses to concrete technical controls.",
+      },
+      {
+        heading: "Architecture & MLOps Practices",
+        bullets: [
+          "Pre-computed RAG pipeline backed by Qdrant vector search to ensure deterministic, repeatable retrieval over regulatory requirements.",
+          "Full artifact and data versioning via DVC + DagsHub, paired with MLflow experiment tracking for RAG evaluation runs.",
+          "Decoupled FastAPI backend and Streamlit document-upload UI packaged in Docker containers with GitHub Actions CI/CD workflows.",
+        ],
+      },
+    ],
+    tags: ["Pre-computed RAG", "Qdrant", "MLflow", "DVC", "DagsHub", "FastAPI", "Streamlit", "Docker"],
+  },
+
+  "midas-pipelines": {
+    badge: "Production · Industry",
+    badgeClass: "badge-work",
+    title: "Large-Scale ETL & Web Scraping Pipelines — Midas Analytics",
+    repoUrl: null,
+    note: "Proprietary production codebase · Junior Data Engineer (2025, 6 months)",
+    sections: [
+      {
+        heading: "Scope & Impact",
+        text: "Worked remotely with an international team based in Hong Kong to build and operate automated data collection infrastructure powering downstream corporate and financial analytics.",
+      },
+      {
+        heading: "Key Engineering Contributions",
+        bullets: [
+          "Developed 15+ modular Python scrapers and ETL pipelines covering Asian and global regulatory/financial sources (CNINFO, EDINET, SGX, DART, Baidu company metadata, Bloomberg tickers, 36Kr, TechCrunch, China Daily, logistics portals).",
+          "Designed storage and metadata insertion flows integrating MongoDB for structured documents and Amazon S3 for raw filings and artifacts.",
+          "Containerized services using multi-platform Docker Buildx (linux/arm64) and operated recurring workloads on Linux and AWS EC2.",
+        ],
+      },
+    ],
+    tags: ["Python", "ETL", "Web Scraping", "MongoDB", "Amazon S3", "AWS EC2", "Docker ARM64", "Linux"],
+  },
+
+  "xai-iiot": {
+    badge: "Private · Research",
+    badgeClass: "badge-private",
+    title: "XAI & Adversarial Analysis for Edge IIoT Intrusion Detection",
+    repoUrl: null,
+    note: "Co-authored M.Sc. research study · PyTorch & FACIL framework",
+    sections: [
+      {
+        heading: "Problem & Objective",
+        text: "Deep learning intrusion detection systems for Industrial IoT often suffer from catastrophic forgetting when new attack classes arrive and may rely on brittle shortcut features rather than true traffic semantics.",
+      },
+      {
+        heading: "Methodology",
+        bullets: [
+          "Extended the FACIL continual learning framework in PyTorch with Bias Correction (BiC) and exemplar replay (herding/random) across CNN (Lopez17CNN) and BiflowTransformer architectures.",
+          "Evaluated multi-task intrusion detection on Parquet-processed biflow traffic from edge-iiot, ton-iot, and cic-iomt datasets.",
+          "Applied Gradient SHAP / DeepExplainer and targeted adversarial perturbations to inspect packet-level feature attributions (Payload Length, IAT, Direction, Window Size) and explain class confusions (e.g., Backdoor-TCP vs. Injection-HTTP).",
+          "Mapped attack embeddings with UMAP across heterogeneous datasets to visualize domain shift.",
+        ],
+      },
+    ],
+    tags: ["PyTorch", "Continual Learning", "BiC", "Gradient SHAP", "UMAP", "Adversarial ML", "Parquet"],
+  },
+
+  "ncis-sdn": {
+    badge: "Public Repo",
+    badgeClass: "badge-public",
+    title: "SDN Network Slicing & Traffic Measurement",
+    repoUrl: "https://github.com/davidedm26/ncis-project-work",
+    note: "Network & Cloud Infrastructures @ Federico II",
+    sections: [
+      {
+        heading: "Architecture & Experiments",
+        bullets: [
+          "Implemented MAC-based topology slicing for logical host isolation and service slicing for traffic classification across heterogeneous capacity links using Mininet and the Ryu OpenFlow 1.3 controller.",
+          "Executed repeatable iPerf2 measurement campaigns exporting CSV telemetry, analyzed and plotted via Python/Matplotlib, with a complete LaTeX technical report.",
+        ],
+      },
+    ],
+    tags: ["Python", "Mininet", "Ryu", "OpenFlow 1.3", "iPerf2", "Matplotlib", "LaTeX"],
+  },
+
+  "toto-pwa": {
+    badge: "Private · Live Side Project",
+    badgeClass: "badge-private",
+    title: "Totò Serie A — Serverless Mobile-First Prediction PWA",
+    repoUrl: null,
+    note: "Private production app · 18 active users · 13+ matchdays",
+    sections: [
+      {
+        heading: "Why It Matters",
+        text: "Built and maintained for a real community of 18 players to replace manual Excel sheets. Evolved from an earlier Python CLI + MongoDB Atlas + Telegram WebApp prototype into a zero-cost, 24/7 serverless PWA hosted on Firebase.",
+      },
+      {
+        heading: "Engineering Highlights",
+        bullets: [
+          "React 19 + TypeScript + Vite + Tailwind CSS PWA with Google Authentication, live leaderboards, automatic seasonal Jolly multiplier logic, and an interactive local demo mode.",
+          "Security enforced server-side via Firestore Security Rules: strict -30 min pre-kickoff submission locks checked against Google server time, read isolation before deadlines, and immutable append-only audit_logs.",
+          "3-tier zero-data-loss backup strategy: real-time Google Sheets webhook mirror (Apps Script verifying Firebase auth tokens), automated nightly & post-matchday GitHub Actions Firestore snapshots (JSON + CSV), and 1-click admin export/restore.",
+          "Automated Serie A match result synchronization scripts and Python Excel-to-Firestore historical migration pipeline.",
+        ],
+      },
+    ],
+    tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Firebase", "Firestore Rules", "GitHub Actions", "Python"],
+  },
+};
+
+// Year
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = String(new Date().getFullYear());
+}
+
+// Theme Toggle
+const themeToggle = document.getElementById("theme-toggle");
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") || "dark";
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+}
+
+// Mobile Menu
+const mobileBtn = document.getElementById("mobile-menu-btn");
+const siteNav = document.getElementById("site-nav");
+if (mobileBtn && siteNav) {
+  mobileBtn.addEventListener("click", () => {
+    const isOpen = siteNav.classList.toggle("open");
+    mobileBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  siteNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      siteNav.classList.remove("open");
+      mobileBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// Project Category Filters
+const filterBtns = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll("#projects-grid .card");
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+
+    filterBtns.forEach((b) => {
+      b.classList.toggle("active", b === btn);
+      b.setAttribute("aria-selected", String(b === btn));
+    });
+
+    projectCards.forEach((card) => {
+      const categories = (card.dataset.categories || "").split(" ");
+      const visible = filter === "all" || categories.includes(filter);
+      card.classList.toggle("hidden", !visible);
+    });
+  });
+});
+
+// Copy Email Buttons
+document.querySelectorAll(".copy-email-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const email = btn.dataset.email;
+    const label = btn.querySelector(".copy-label");
+    if (!email || !label) return;
+
+    const original = label.textContent;
+    try {
+      await navigator.clipboard.writeText(email);
+      label.textContent = "Copied ✓";
+      setTimeout(() => {
+        label.textContent = original;
+      }, 1800);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+});
+
+// Case Study Modal
+const backdrop = document.getElementById("modal-backdrop");
+const modal = backdrop ? backdrop.querySelector(".modal") : null;
+const modalBadge = document.getElementById("modal-badge");
+const modalTitle = document.getElementById("modal-title");
+const modalBody = document.getElementById("modal-body");
+const modalFooter = document.getElementById("modal-footer");
+const modalClose = document.getElementById("modal-close");
+
+let lastFocusedEl = null;
+
+function createEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function openModal(projectId) {
+  const data = CASE_STUDIES[projectId];
+  if (!data || !backdrop || !modal) return;
+
+  lastFocusedEl = document.activeElement;
+
+  modalBadge.className = `badge ${data.badgeClass}`;
+  modalBadge.textContent = data.badge;
+  modalTitle.textContent = data.title;
+
+  modalBody.innerHTML = "";
+  data.sections.forEach((sec) => {
+    const wrapper = createEl("div", "modal-section");
+    wrapper.appendChild(createEl("h4", "", sec.heading));
+
+    if (sec.text) {
+      wrapper.appendChild(createEl("p", "", sec.text));
+    }
+
+    if (sec.bullets) {
+      const ul = createEl("ul");
+      sec.bullets.forEach((item) => ul.appendChild(createEl("li", "", item)));
+      wrapper.appendChild(ul);
+    }
+
+    if (sec.table) {
+      const table = createEl("table", "modal-table");
+      const thead = createEl("thead");
+      const headRow = createEl("tr");
+      sec.table.headers.forEach((h) => headRow.appendChild(createEl("th", "", h)));
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      const tbody = createEl("tbody");
+      sec.table.rows.forEach((row) => {
+        const tr = createEl("tr");
+        row.forEach((cell) => tr.appendChild(createEl("td", "", cell)));
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrapper.appendChild(table);
+    }
+
+    modalBody.appendChild(wrapper);
+  });
+
+  if (data.tags && data.tags.length) {
+    const tagsWrapper = createEl("div", "tag-list");
+    data.tags.forEach((t) => tagsWrapper.appendChild(createEl("span", "tag", t)));
+    modalBody.appendChild(tagsWrapper);
+  }
+
+  modalFooter.innerHTML = "";
+  modalFooter.appendChild(createEl("span", "meta-note", data.note));
+
+  if (data.repoUrl) {
+    const link = createEl("a", "btn btn-sm btn-primary", "Open GitHub Repository ↗");
+    link.href = data.repoUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    modalFooter.appendChild(link);
+  }
+
+  backdrop.hidden = false;
+  document.body.style.overflow = "hidden";
+  modal.focus();
+}
+
+function closeModal() {
+  if (!backdrop || backdrop.hidden) return;
+  backdrop.hidden = true;
+  document.body.style.overflow = "";
+  if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+    lastFocusedEl.focus();
+  }
+}
+
+document.querySelectorAll(".open-modal-btn").forEach((btn) => {
+  btn.addEventListener("click", () => openModal(btn.dataset.projectId));
+});
+
+if (modalClose) {
+  modalClose.addEventListener("click", closeModal);
+}
+
+if (backdrop) {
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeModal();
+});
