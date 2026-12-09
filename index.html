@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
   <title>Davide Di Matteo</title>
   <meta name="description" content="Computer Engineering student working on vision-language model inference on edge devices. Projects, experience, and CV.">
   <meta property="og:title" content="Davide Di Matteo">
@@ -10,7 +11,131 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://davidedm26.github.io/">
   <link rel="canonical" href="https://davidedm26.github.io/">
-  <link rel="stylesheet" href="./styles.css">
+  <style>
+    :root {
+      color-scheme: only light;
+      --paper: #f7efd9;
+      --ink: #30302d;
+      --muted: #60584d;
+      --rule: #cec1a8;
+      --link: #70452d;
+      --link-hover: #4f2e1d;
+      font-family: system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 8vw, 5rem) clamp(1.25rem, 5vw, 2.5rem);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2 {
+      font-family: Georgia, serif;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 3.5rem);
+      letter-spacing: -0.035em;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 1.35rem;
+    }
+
+    h3 {
+      font-size: 1.06rem;
+      line-height: 1.4;
+    }
+
+    header p {
+      margin-top: 1rem;
+      max-width: 49ch;
+      font-size: 1.1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.35rem;
+      padding: 0;
+      margin: 1.25rem 0 0;
+      list-style: none;
+    }
+
+    section {
+      margin-top: 2rem;
+      padding-top: 1.55rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    article + article {
+      margin-top: 1.3rem;
+    }
+
+    article p {
+      margin-top: 0.25rem;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .education {
+      margin: 0.35rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    a,
+    summary {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 0.19em;
+    }
+
+    a:hover,
+    summary:hover {
+      color: var(--link-hover);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    details {
+      margin-top: 0.35rem;
+    }
+
+    summary {
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    details p {
+      margin-top: 0.45rem;
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--rule);
+    }
+  </style>
 </head>
 <body>
   <header>
