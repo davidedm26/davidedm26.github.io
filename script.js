@@ -209,39 +209,103 @@ if (mobileBtn && siteNav) {
   });
 }
 
-// Project Category Filters
+// Project Category Filters + Auto Counts
 const filterBtns = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll("#projects-grid .card");
 
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const filter = btn.dataset.filter;
-
-    filterBtns.forEach((b) => {
-      b.classList.toggle("active", b === btn);
-      b.setAttribute("aria-selected", String(b === btn));
-    });
-
-    projectCards.forEach((card) => {
-      const categories = (card.dataset.categories || "").split(" ");
-      const visible = filter === "all" || categories.includes(filter);
-      card.classList.toggle("hidden", !visible);
-    });
+function applyFilter(filter) {
+  filterBtns.forEach((b) => {
+    const active = b.dataset.filter === filter;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", String(active));
   });
+
+  projectCards.forEach((card) => {
+    const categories = (card.dataset.categories || "").split(" ");
+    const visible = filter === "all" || categories.includes(filter);
+    card.classList.toggle("hidden", !visible);
+  });
+}
+
+filterBtns.forEach((btn) => {
+  const filter = btn.dataset.filter;
+  const countEl = btn.querySelector(".filter-count");
+  if (countEl) {
+    let count = projectCards.length;
+    if (filter !== "all") {
+      count = Array.from(projectCards).filter((c) =>
+        (c.dataset.categories || "").split(" ").includes(filter)
+      ).length;
+    }
+    countEl.textContent = String(count);
+  }
+
+  btn.addEventListener("click", () => applyFilter(filter));
 });
+
+// Ensure deep-linked project card is visible
+window.addEventListener("hashchange", () => {
+  const id = window.location.hash.slice(1);
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (target && target.classList.contains("card") && target.classList.contains("hidden")) {
+    applyFilter("all");
+  }
+});
+
+// Active Navigation Scroll-Spy
+const navLinks = Array.from(document.querySelectorAll("#site-nav a[href^='#']"));
+const observedSections = navLinks
+  .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+  .filter(Boolean);
+
+function setActiveNav(id) {
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+  });
+}
+
+if ("IntersectionObserver" in window && observedSections.length) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) {
+        setActiveNav(visible[0].target.id);
+      }
+    },
+    { rootMargin: "-80px 0px -55% 0px", threshold: 0.01 }
+  );
+
+  observedSections.forEach((sec) => observer.observe(sec));
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+        setActiveNav(observedSections[observedSections.length - 1].id);
+      }
+    },
+    { passive: true }
+  );
+}
 
 // Copy Email Buttons
 document.querySelectorAll(".copy-email-btn").forEach((btn) => {
+  let resetTimer = null;
   btn.addEventListener("click", async () => {
     const email = btn.dataset.email;
     const label = btn.querySelector(".copy-label");
     if (!email || !label) return;
 
-    const original = label.textContent;
+    const original = btn.dataset.originalLabel || label.textContent;
+    btn.dataset.originalLabel = original;
     try {
       await navigator.clipboard.writeText(email);
       label.textContent = "Copied ✓";
-      setTimeout(() => {
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
         label.textContent = original;
       }, 1800);
     } catch {
@@ -293,24 +357,6 @@ function openModal(projectId) {
       wrapper.appendChild(ul);
     }
 
-    if (sec.table) {
-      const table = createEl("table", "modal-table");
-      const thead = createEl("thead");
-      const headRow = createEl("tr");
-      sec.table.headers.forEach((h) => headRow.appendChild(createEl("th", "", h)));
-      thead.appendChild(headRow);
-      table.appendChild(thead);
-
-      const tbody = createEl("tbody");
-      sec.table.rows.forEach((row) => {
-        const tr = createEl("tr");
-        row.forEach((cell) => tr.appendChild(createEl("td", "", cell)));
-        tbody.appendChild(tr);
-      });
-      table.appendChild(tbody);
-      wrapper.appendChild(table);
-    }
-
     modalBody.appendChild(wrapper);
   });
 
@@ -360,5 +406,24 @@ if (backdrop) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
+  if (e.key === "Escape") {
+    closeModal();
+    return;
+  }
+
+  if (e.key === "Tab" && backdrop && !backdrop.hidden && modal) {
+    const focusables = modal.querySelectorAll(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 });

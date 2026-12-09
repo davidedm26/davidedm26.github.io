@@ -16,6 +16,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://davidedm26.github.io/" />
   <link rel="canonical" href="https://davidedm26.github.io/" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e13'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='15' fill='%2338bdf8'%3E%3E_%3C/text%3E%3C/svg%3E"
+  />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,6 +41,8 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#projects">Skip to content</a>
+
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Home">
@@ -101,6 +108,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="container">
+        <p class="hero-kicker">Naples, Italy · University of Naples Federico II</p>
         <h1 class="hero-title">Davide Di Matteo</h1>
         <p class="hero-role">
           Machine Learning &amp; AI Engineer
@@ -188,16 +196,16 @@
             All <span class="filter-count">7</span>
           </button>
           <button type="button" class="filter-btn" data-filter="inference" role="tab" aria-selected="false">
-            Inference &amp; LLMs
+            Inference &amp; LLMs <span class="filter-count"></span>
           </button>
           <button type="button" class="filter-btn" data-filter="mlops" role="tab" aria-selected="false">
-            Data &amp; MLOps
+            Data &amp; MLOps <span class="filter-count"></span>
           </button>
           <button type="button" class="filter-btn" data-filter="research" role="tab" aria-selected="false">
-            Research &amp; Academic
+            Research &amp; Academic <span class="filter-count"></span>
           </button>
           <button type="button" class="filter-btn" data-filter="engineering" role="tab" aria-selected="false">
-            Side Engineering
+            Side Engineering <span class="filter-count"></span>
           </button>
         </div>
 
@@ -210,14 +218,14 @@
             </div>
             <h3 class="card-title">Hardware-Aware Edge VLM Optimization &amp; Deployment</h3>
             <p class="card-desc">
-              End-to-end inference optimization and deployment engineering for 2B–9B Vision-Language
-              Models under an <strong>8 GB unified memory budget (NVIDIA Jetson Orin NX)</strong> with
-              <code>llama.cpp</code> — spanning mixed-precision quantization, KV-cache &amp; visual-token
-              tuning, hardware profiling, and a custom sizing/quantization tool (<code>vlm-dim</code>).
+              Inference optimization and deployment tooling for 2B–9B Multimodal LLMs under an
+              <strong>8 GB unified memory budget (NVIDIA Jetson Orin NX)</strong> with
+              <code>llama.cpp</code>, spanning mixed-precision quantization, KV-cache tuning,
+              hardware profiling, and a custom sizing CLI (<code>vlm-dim</code>).
             </p>
             <ul class="card-highlights">
-              <li>Optimized language K-quants (<code>imatrix</code>), vision encoder precision, KV-cache types, and frame/resolution budgets via roofline, phase-latency, and <code>tegrastats</code> memory-wall analysis (validated on CaReBench captioning &amp; ONNX retrieval).</li>
-              <li>Built <code>vlm-dim</code>, a Python CLI/TUI that parses GGUF headers (effective BPW &amp; <code>imatrix</code> provenance), sizes weights + vision projector + KV cache against live Jetson RAM, builds mixed-precision quantizations, and probes peak memory before serving.</li>
+              <li><strong>Optimization &amp; Profiling:</strong> tuned K-quants (<code>imatrix</code>), vision encoder &amp; KV-cache precision, and frame/resolution budgets via roofline, phase-latency, and <code>tegrastats</code> memory-wall analysis.</li>
+              <li><strong><code>vlm-dim</code> CLI/TUI:</strong> parses GGUF headers (effective BPW &amp; <code>imatrix</code> provenance), sizes weights + vision projector + KV cache against live Jetson RAM, automates mixed-precision builds, and probes peak memory before serving.</li>
             </ul>
             <div class="tag-list">
               <span class="tag">llama.cpp</span>
@@ -535,7 +543,7 @@
 
         <div class="skills-grid">
           <div class="skill-card">
-            <h3>LLM / VLM &amp; Inference</h3>
+            <h3>Multimodal LLMs &amp; Inference</h3>
             <div class="tag-list">
               <span class="tag">llama.cpp</span>
               <span class="tag">GGUF</span>
@@ -679,6 +687,7 @@
         <a href="https://github.com/davidedm26" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/davide-di-matteo-4b383a267" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="./assets/Davide_Di_Matteo_CV.pdf" download="Davide_Di_Matteo_CV.pdf">Resume (PDF)</a>
+        <a href="#top">Top ↑</a>
       </div>
     </div>
   </footer>
