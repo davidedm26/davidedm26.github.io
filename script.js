@@ -30,18 +30,6 @@ const CASE_STUDIES = {
           "Automates mixed-precision quantization via llama-quantize (e.g., Q3_K_M language weights + Q8_0 vision encoder), probes real peak memory under sample frames with tegrastats/nvidia-smi, and launches reproducible llama-server deployments.",
         ],
       },
-      {
-        heading: "Empirical Trade-off Snapshot (Q8_0 vs. Q4_K_M Candidate Screening)",
-        table: {
-          headers: ["Model", "BERTScore F1 (Q8 / Q4)", "CapST Action F1 (%)", "Latency s/video (Q8 / Q4)"],
-          rows: [
-            ["Qwen3-VL-8B", "0.6508 / 0.6503", "35.34 / 36.28", "17.97 / 12.68"],
-            ["Qwen3-VL-4B", "0.6476 / 0.6385", "32.96 / 33.39", "10.67 / 8.53"],
-            ["Qwen3.5-4B", "0.6192 / 0.6169", "34.54 / 34.91", "9.06 / 8.01"],
-            ["GLM-4.6V-Flash", "0.6224 / 0.6265", "32.03 / 32.73", "17.04 / 11.22"],
-          ],
-        },
-      },
     ],
     tags: ["llama.cpp", "GGUF / imatrix", "KV-Cache Quantization", "vlm-dim CLI", "Jetson Orin NX", "Roofline / tegrastats", "MLflow", "ONNX"],
   },
