@@ -6,24 +6,32 @@ const CASE_STUDIES = {
   "thesis-vlm": {
     badge: "Private · M.Sc. Thesis (Ongoing)",
     badgeClass: "badge-accent",
-    title: "Edge VLM Inference Engineering — CaReBench Video Captioning",
+    title: "Hardware-Aware Edge VLM Optimization & Deployment",
     repoUrl: null,
-    note: "Private thesis repository · Reproducible YAML campaigns & LaTeX report",
+    note: "Private thesis repository · Inference optimization, vlm-dim CLI & LaTeX thesis",
     sections: [
       {
-        heading: "Problem & Objective",
-        text: "Deploying Vision-Language Models (VLMs) on 8 GB edge hardware requires balancing caption quality against strict memory ceilings, multimodal prefill overhead, and autoregressive decoding latency. This thesis builds an end-to-end experimental framework to benchmark quantized 2B–9B VLMs locally via llama.cpp before and during deployment on NVIDIA Jetson Orin NX (8 GB).",
+        heading: "Problem & Engineering Goal",
+        text: "Running multimodal 2B–9B Vision-Language Models on an 8 GB unified-memory edge device (NVIDIA Jetson Orin NX) hits a hard memory wall driven by language weights, vision projectors, KV-cache allocation, and visual token explosions across video frames. This thesis designs hardware-aware optimization strategies and deployment tooling to make local VLM inference feasible, predictable, and efficient on edge hardware.",
       },
       {
-        heading: "Architecture & Methodology",
+        heading: "Inference Optimization & Hardware Characterization",
         bullets: [
-          "YAML-driven campaign orchestrator with asset hash verification, category-stratified sampling (100 CaReBench videos, 32 frames @ 512px, seed 42), reusable JPEG frame caching, and resumable checkpoints.",
-          "Automated lifecycle control of local llama-server instances with pinned GGUF weights and vision projectors, collecting per-video latency, throughput, truncation counts, native phase timings, and tegrastats memory/OOM diagnostics.",
-          "Multi-axis evaluation: CapST action/object F1 via a local NVIDIA Nemotron 3 Nano 30B-A3B NVFP4 judge, BERTScore F1 (zero tokenizer truncations across 2,200 runs), grammar-constrained reference-caption perplexity, and ONNX retrieval benchmarks (E5-small-v2, Jina CLIP v1).",
+          "Mixed-precision optimization across language K-quants (Q8/Q4/Q3/Q2 with and without importance matrices), vision encoder quantization, KV-cache precision, and visual-token budgets (frame count × image resolution).",
+          "Phase-level profiling separating vision encoding, multimodal prefill, and autoregressive decoding, combined with roofline analysis and live tegrastats RAM/OOM telemetry on Jetson Orin NX (8 GB) and NVIDIA GB10.",
+          "End-to-end quality validation on CaReBench video captioning and downstream retrieval: CapST (local Nemotron 3 Nano judge), BERTScore, grammar-constrained reference-caption perplexity, and ONNX retrieval (E5-small-v2, Jina CLIP v1), all orchestrated via resumable YAML campaigns and MLflow.",
         ],
       },
       {
-        heading: "Selected Experimental Snapshot (Q8_0 vs. Q4_K_M on GB10)",
+        heading: "vlm-dim — Custom Edge Sizing & Quantization CLI/TUI",
+        bullets: [
+          "Parses Hugging Face model metadata and binary GGUF headers to compute effective bits-per-weight (BPW) and verify importance-matrix provenance.",
+          "Analytically estimates weights, vision projector, visual patch count, and KV-cache footprint against live Jetson /proc/meminfo (or target VRAM budget) to fit context and prevent OOM failures.",
+          "Automates mixed-precision quantization via llama-quantize (e.g., Q3_K_M language weights + Q8_0 vision encoder), probes real peak memory under sample frames with tegrastats/nvidia-smi, and launches reproducible llama-server deployments.",
+        ],
+      },
+      {
+        heading: "Empirical Trade-off Snapshot (Q8_0 vs. Q4_K_M Candidate Screening)",
         table: {
           headers: ["Model", "BERTScore F1 (Q8 / Q4)", "CapST Action F1 (%)", "Latency s/video (Q8 / Q4)"],
           rows: [
@@ -35,7 +43,7 @@ const CASE_STUDIES = {
         },
       },
     ],
-    tags: ["llama.cpp", "GGUF", "Q8/Q4/Q3/Q2", "NVIDIA Jetson Orin NX", "MLflow", "ONNX", "SQLite"],
+    tags: ["llama.cpp", "GGUF / imatrix", "KV-Cache Quantization", "vlm-dim CLI", "Jetson Orin NX", "Roofline / tegrastats", "MLflow", "ONNX"],
   },
 
   "med-fact-check": {

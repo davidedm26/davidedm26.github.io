@@ -175,12 +175,12 @@
 
         <div class="metrics-strip" aria-label="Key technical highlights">
           <div class="metric-item">
-            <span class="metric-value">16 VLMs</span>
-            <span class="metric-label">Benchmarked across Q8/Q4/Q3/Q2 on llama.cpp</span>
+            <span class="metric-value">Edge VLM Stack</span>
+            <span class="metric-label">Weight, vision &amp; KV-cache optimization + vlm-dim sizing CLI</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">Jetson Orin NX</span>
-            <span class="metric-label">8 GB edge deployment &amp; prefill/decode profiling</span>
+            <span class="metric-label">8 GB unified memory wall, roofline &amp; prefill/decode profiling</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">15+ Pipelines</span>
@@ -233,24 +233,24 @@
               <span class="badge badge-accent">Private · M.Sc. Thesis</span>
               <span class="card-year">2026</span>
             </div>
-            <h3 class="card-title">Edge VLM Inference Engineering</h3>
+            <h3 class="card-title">Hardware-Aware Edge VLM Optimization &amp; Deployment</h3>
             <p class="card-desc">
-              Configurable benchmarking and profiling framework for quantized 2B–9B Vision-Language
-              Models on <strong>CaReBench</strong> video captioning via <code>llama.cpp</code>,
-              evaluating quality–latency–memory trade-offs from an NVIDIA GB10 workstation to
-              <strong>NVIDIA Jetson Orin NX (8 GB)</strong>.
+              End-to-end inference optimization and deployment engineering for 2B–9B Vision-Language
+              Models under an <strong>8 GB unified memory budget (NVIDIA Jetson Orin NX)</strong> with
+              <code>llama.cpp</code> — spanning mixed-precision quantization, KV-cache &amp; visual-token
+              tuning, hardware profiling, and a custom sizing/quantization tool (<code>vlm-dim</code>).
             </p>
             <ul class="card-highlights">
-              <li>Screened 16 VLM candidates → paired Q8 vs. Q4 study across 2,200 captions (shortlisted top 6 for Q4/Q3/Q2).</li>
-              <li>Automated CapST (local Nemotron 3 Nano judge), BERTScore, reference perplexity, ONNX retrieval &amp; <code>tegrastats</code> RAM/OOM diagnostics.</li>
+              <li>Optimized language K-quants (<code>imatrix</code>), vision encoder precision, KV-cache types, and frame/resolution budgets via roofline, phase-latency, and <code>tegrastats</code> memory-wall analysis (validated on CaReBench captioning &amp; ONNX retrieval).</li>
+              <li>Built <code>vlm-dim</code>, a Python CLI/TUI that parses GGUF headers (effective BPW &amp; <code>imatrix</code> provenance), sizes weights + vision projector + KV cache against live Jetson RAM, builds mixed-precision quantizations, and probes peak memory before serving.</li>
             </ul>
             <div class="tag-list">
               <span class="tag">llama.cpp</span>
-              <span class="tag">GGUF Quantization</span>
+              <span class="tag">GGUF / imatrix</span>
+              <span class="tag">KV-Cache Quantization</span>
               <span class="tag">Jetson Orin NX</span>
-              <span class="tag">MLflow</span>
+              <span class="tag">vlm-dim CLI</span>
               <span class="tag">ONNX</span>
-              <span class="tag">Python</span>
             </div>
             <div class="card-actions">
               <button type="button" class="btn-link open-modal-btn" data-project-id="thesis-vlm">
@@ -524,7 +524,7 @@
                 <p class="timeline-org">University of Naples Federico II</p>
                 <ul class="timeline-list">
                   <li>Specialized in Machine Learning, Edge AI Inference, Big Data Engineering, AI Governance/MLOps, and Networked Systems.</li>
-                  <li>Thesis: <em>Edge VLM Inference Engineering</em> — quantized multimodal video captioning benchmarks on GB10 and NVIDIA Jetson Orin NX.</li>
+                  <li>Thesis: <em>Vision Language Models Benchmarking and Inference Optimization for Resource-Constrained Edge Devices</em> — hardware-aware quantization (weights, vision encoder, KV cache), roofline/memory profiling on NVIDIA Jetson Orin NX (8 GB), and the <code>vlm-dim</code> sizing &amp; deployment CLI.</li>
                 </ul>
               </div>
 
